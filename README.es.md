@@ -54,13 +54,17 @@ Resources/
     └── PlatformsM.xml
 ```
 
-<details><summary>Capturas A1–A2 · Carpetas de códecs y entradas de Files · 5T33Z0</summary>
+**A1** · Localiza las carpetas de los códecs en Resources. Conserva ALC887 y los archivos comunes.
 
 ![Resources](https://user-images.githubusercontent.com/76865553/174393266-55d3f7ff-9e97-46a0-bc8a-75c94c39eea5.png)
 
+*Captura de referencia de [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · El códec de la imagen es distinto al del ejemplo.*
+
+**A2** · En Files, comprueba los dos campos Path del Id 7 antes de borrar los XML sobrantes.
+
 ![Files · Layouts & Platforms](https://user-images.githubusercontent.com/76865553/174393502-7fe9556e-26f9-4c73-936a-3cc024db4741.png)
 
-</details>
+*Captura de referencia de [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · El códec de la imagen es distinto al del ejemplo.*
 
 ### B · PinConfigs.kext — [09:47](https://www.youtube.com/watch?v=qc4vENYdiqw&t=587s) · [11:11](https://www.youtube.com/watch?v=qc4vENYdiqw&t=671s)
 
@@ -76,13 +80,17 @@ CodecID     283904135 (0x10EC0887)
 LayoutID    7
 ```
 
-<details><summary>Capturas B1–B2 · Contenido del paquete y configuraciones de pines · 5T33Z0</summary>
+**B1** · Abre el contenido de PinConfigs.kext para localizar Contents/Info.plist.
 
 ![PinConfigs.kext](https://user-images.githubusercontent.com/76865553/174393581-d361874f-4539-4407-b208-5eb505ee2d66.png)
 
+*Captura de referencia de [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · El códec de la imagen es distinto al del ejemplo.*
+
+**B2** · En HDAConfigDefault, busca juntos CodecID 283904135 y LayoutID 7.
+
 ![HDAConfigDefault](https://user-images.githubusercontent.com/76865553/174393627-6784074e-94fd-4cc7-aabc-6a18bb5bc4e8.png)
 
-</details>
+*Captura de referencia de [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · El códec de la imagen es distinto al del ejemplo.*
 
 Para compilar a mano coloca MacKernelSDK y Lilu.kext DEBUG en la raíz del código de AppleALC. Desde esa carpeta ejecuta `xcodebuild -configuration Release -arch x86_64 CODE_SIGNING_ALLOWED=NO`. [▶ 12:56](https://www.youtube.com/watch?v=qc4vENYdiqw&t=776s)
 
