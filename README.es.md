@@ -8,6 +8,20 @@
 
 Esta guía sigue las dos modificaciones del vídeo. El [script](slim.py) aplica ambas en una copia nueva del código fuente y compila una versión local para Intel. Comprueba juntos el ID del códec y el layout.
 
+## Empieza con tu propio códec
+
+En macOS con Xcode completo configurado, Python 3, Git, curl, unzip e Internet, abre Terminal y ejecuta estos comandos una vez para descargar el proyecto e iniciar el asistente.
+
+```bash
+git clone https://github.com/kaoskinkae/AppleALC-Slim.git
+cd AppleALC-Slim
+python3 slim.py
+```
+
+Comprueba las sugerencias en **Hackintool → Sonido**. Si faltan datos, elige la carpeta de tu códec y el layout que ya te funciona. Cada compilación conserva una combinación. El ALC887 con layout 7 es el ejemplo que hemos medido.
+
+**Para adaptar las imágenes a tu placa**, abre el Info.plist de tu propia carpeta en Resources. Busca tu Id en Layouts y Platforms y conserva los XML indicados por sus campos Path, sin el sufijo de compresión `.zlib`. En HDAConfigDefault usa el ID completo de tu códec y tu LayoutID. Si alguna coincidencia falta o se repite, el asistente se detiene. La compatibilidad depende de los recursos de esta versión de AppleALC. Solo se ha verificado la compilación del ejemplo.
+
 [![Hackintosh España · Sliming AppleALC.kext](https://i.ytimg.com/vi/qc4vENYdiqw/hqdefault.jpg)](https://www.youtube.com/watch?v=qc4vENYdiqw)
 
 ## Tamaño medido de AppleALC.kext
@@ -22,7 +36,7 @@ Esta guía sigue las dos modificaciones del vídeo. El [script](slim.py) aplica 
 
 Tres compilaciones locales de AppleALC 1.9.9 Release, Xcode 26.5, x86_64. Sumamos los bytes de los archivos sin comprimir (1 KB = 1.000 bytes). Comprueba el tuyo con `python3 report.py ruta/al/AppleALC.kext`. El tamaño por sí solo no permite deducir mejoras de sonido o de tiempo de arranque.
 
-## 1 · Método manual
+## 1 · Método manual · Ejemplo ALC887
 
 Primero comprueba que funciona el audio con AppleALC completo. Abre [Hackintool](https://github.com/benbaker76/Hackintool) → Sonido y selecciona la fila Realtek integrada. Lee **Códec** y **ALC Layout ID**. El ID del controlador Intel y la lista de layouts disponibles son campos distintos.
 
@@ -54,7 +68,7 @@ Resources/
     └── PlatformsM.xml
 ```
 
-**A1** · Localiza las carpetas de los códecs en Resources. Conserva ALC887 y los archivos comunes.
+**A1** · Localiza las carpetas de los códecs en Resources. Conserva tu códec y los archivos comunes.
 
 ![Resources](https://user-images.githubusercontent.com/76865553/174393266-55d3f7ff-9e97-46a0-bc8a-75c94c39eea5.png)
 
@@ -98,11 +112,7 @@ Para compilar a mano coloca MacKernelSDK y Lilu.kext DEBUG en la raíz del códi
 
 Para automatizarlo empieza aquí. El script descarga sus propias fuentes y hace las dos modificaciones. Necesitas macOS, Xcode completo ya configurado, Python 3, Git, curl, unzip y conexión a Internet.
 
-```bash
-git clone https://github.com/kaoskinkae/AppleALC-Slim.git
-cd AppleALC-Slim
-python3 slim.py
-```
+Desde la carpeta del proyecto, vuelve a ejecutar `python3 slim.py` para otra combinación.
 
 Contrasta las sugerencias de IORegistry con Hackintool. Pulsa Intro para aceptar cada valor correcto o escribe la carpeta del códec y el layout en decimal. La detección puede ser incompleta o reflejar otro controlador. El script se detiene si faltan recursos o hay varias coincidencias.
 
