@@ -21,6 +21,12 @@ Check the suggestions in **Hackintool → Sound**. If detection is incomplete, c
 
 **To adapt the screenshots to your board**, open Info.plist in your own codec folder under Resources. Find your Id in Layouts and Platforms and keep the XML files named by their Path fields, omitting the compression suffix `.zlib`. In HDAConfigDefault match your full codec ID and LayoutID. The assistant stops on missing or duplicate matches. Coverage depends on the resources in this AppleALC revision. Only the example build has been verified.
 
+### Identify your codec in Hackintool
+
+In **Sound**, select the onboard device. The top row shows **Realtek ALC887**. The blue **ALC Layout ID** row below shows **7**, the active value. The next row lists available options. Use the values from your own machine.
+
+![Hackintool showing Realtek ALC887 and active layout 7](images/hackintool-alc887.jpg)
+
 ## Measured size of AppleALC.kext
 
 **96.30% smaller** · 2,258,519 bytes saved across both steps.

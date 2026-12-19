@@ -21,6 +21,12 @@ Comprueba las sugerencias en **Hackintool → Sonido**. Si faltan datos, elige l
 
 **Para adaptar las imágenes a tu placa**, abre el Info.plist de tu propia carpeta en Resources. Busca tu Id en Layouts y Platforms y conserva los XML indicados por sus campos Path, sin el sufijo de compresión `.zlib`. En HDAConfigDefault usa el ID completo de tu códec y tu LayoutID. Si alguna coincidencia falta o se repite, el asistente se detiene. La compatibilidad depende de los recursos de esta versión de AppleALC. Solo se ha verificado la compilación del ejemplo.
 
+### Identifica tu códec en Hackintool
+
+En **Sonido**, selecciona el dispositivo integrado. Arriba aparece **Realtek ALC887**. Abajo, la fila azul **ALC Layout ID** indica el valor activo **7**. La fila siguiente enumera las opciones disponibles. Utiliza los valores de tu equipo.
+
+![Hackintool con Realtek ALC887 y layout activo 7](images/hackintool-alc887.jpg)
+
 ## Tamaño medido de AppleALC.kext
 
 **Reducción del 96,30 %** · 2.258.519 bytes ahorrados entre las dos partes.
