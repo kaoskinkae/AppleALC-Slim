@@ -129,6 +129,8 @@ Verified final Info.plist: Mirone - Realtek ALC887-VD layout 7
 
 Cada ejecución crea una carpeta nueva con AppleALC.kext y BUILD.txt. El kext conserva su nombre e identificador originales. El script revisa la lista final de pines y deja tu EFI intacta.
 
+**Resultado** — El ZIP de GitHub contiene el código fuente. El comando genera en tu Mac un ZIP personalizado con el kext y BUILD.txt. En Finder, selecciona AppleALC.kext → Mostrar contenido del paquete → Contents → Info.plist y busca `AppleALCSlimDescription`. En este ejemplo indica `Realtek ALC887 only (0x10EC0887) - Layout ID 7 only`. La descripción añade 106 bytes al resultado de la tabla. El kext identificado ocupa 86.762 bytes.
+
 > **Estado de la prueba** — Compilación y metadatos verificados para ALC887 con layout 7. Faltan pruebas de sonido y reactivación. Esta versión sigue necesitando Lilu y una instalación compatible de AppleHDA. No restaura AppleHDA en Tahoe. Prueba en una copia de la EFI con opción de recuperación. Carga una sola versión de AppleALC después de Lilu. Comprueba altavoces, auriculares, micrófono y salida del reposo. Recupera la versión completa si hace falta.
 
 [AppleALC license](https://github.com/acidanthera/AppleALC/blob/ff01db21749271916d44605503499ceaa61d94b2/LICENSE.txt) · [Comparte tus resultados](https://github.com/kaoskinkae/AppleALC-Slim/issues)
