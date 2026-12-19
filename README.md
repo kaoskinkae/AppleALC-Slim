@@ -54,13 +54,17 @@ Resources/
     └── PlatformsM.xml
 ```
 
-<details><summary>Photos A1–A2 · Codec folders and Files entries · 5T33Z0</summary>
+**A1** · Locate the codec folders under Resources. Keep ALC887 and the shared files.
 
 ![Resources](https://user-images.githubusercontent.com/76865553/174393266-55d3f7ff-9e97-46a0-bc8a-75c94c39eea5.png)
 
+*Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
+
+**A2** · Under Files, check both Path values for Id 7 before removing unused XML files.
+
 ![Files · Layouts & Platforms](https://user-images.githubusercontent.com/76865553/174393502-7fe9556e-26f9-4c73-936a-3cc024db4741.png)
 
-</details>
+*Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
 
 ### B · PinConfigs.kext — [09:47](https://www.youtube.com/watch?v=qc4vENYdiqw&t=587s) · [11:11](https://www.youtube.com/watch?v=qc4vENYdiqw&t=671s)
 
@@ -76,13 +80,17 @@ CodecID     283904135 (0x10EC0887)
 LayoutID    7
 ```
 
-<details><summary>Photos B1–B2 · Package contents and pin configurations · 5T33Z0</summary>
+**B1** · Open the PinConfigs.kext package to locate Contents/Info.plist.
 
 ![PinConfigs.kext](https://user-images.githubusercontent.com/76865553/174393581-d361874f-4539-4407-b208-5eb505ee2d66.png)
 
+*Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
+
+**B2** · Under HDAConfigDefault, match CodecID 283904135 and LayoutID 7 together.
+
 ![HDAConfigDefault](https://user-images.githubusercontent.com/76865553/174393627-6784074e-94fd-4cc7-aabc-6a18bb5bc4e8.png)
 
-</details>
+*Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
 
 For manual compilation place MacKernelSDK and Lilu.kext DEBUG in the AppleALC source root. From there run `xcodebuild -configuration Release -arch x86_64 CODE_SIGNING_ALLOWED=NO`. [▶ 12:56](https://www.youtube.com/watch?v=qc4vENYdiqw&t=776s)
 
