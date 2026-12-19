@@ -1,0 +1,5 @@
+__pycache__/
+*.kext/
+*-layout*-*/
+.DS_Store
+*.zip
