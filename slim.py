@@ -120,8 +120,18 @@ def main():
         print('Verified final Info.plist:', result[0].get('Codec',name), 'layout',layout)
         out = Path(tempfile.mkdtemp(prefix=f'{name}-layout{layout}-',dir=str(Path.cwd())))
         shutil.copytree(kext,out/'AppleALC.kext',symlinks=True)
-        version = read(kext/PIN)['CFBundleVersion']
+        info = out/'AppleALC.kext'/PIN
+        original = read(info)
+        version = original['CFBundleVersion']
+        vendor = read(root/'Resources'/name/'Info.plist')['Vendor']
+        description = f'{vendor} {name} only (0x{cid:08X}) - Layout ID {layout} only'
+        run('/usr/bin/plutil','-insert','AppleALCSlimDescription','-string',description,info)
+        require(read(info)==dict(original, AppleALCSlimDescription=description),
+                'Unexpected changes to Info.plist')
+        print(description)
         (out/'BUILD.txt').write_text(f'AppleALC {version} x86_64\n{name} 0x{cid:08X} layout {layout}\nAppleALC {ALC}\nMacKernelSDK {SDK}\nLilu 1.7.2 DEBUG (build dependency)\n')
+        run('/usr/bin/zip','-qr',f'AppleALC-{version}-{name}-layout{layout}.zip',
+            'AppleALC.kext','BUILD.txt',cwd=out)
         print('Saved',out,'— no EFI changes.')
 
 if __name__=='__main__':
