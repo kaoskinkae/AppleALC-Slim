@@ -2,11 +2,10 @@
 
 🇬🇧 English · [🇪🇸 Castellano](README.es.md)
 
-**Original work** · [Acidanthera — AppleALC](https://github.com/acidanthera/AppleALC), [Lilu](https://github.com/acidanthera/Lilu) & [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) · **Mirone** — [ALC887 layout 7 & PlatformsM](https://github.com/acidanthera/AppleALC/blob/ff01db21749271916d44605503499ceaa61d94b2/Resources/ALC887/Info.plist)  
-**Method and reference screenshots** · [5T33Z0 — Slimming AppleALC](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · [AppleALC Slim Builder](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC/AppleALC_Slim_Builder)  
-**Video and worked example** · [Hackintosh España](https://www.youtube.com/watch?v=qc4vENYdiqw) · kaoskinkae
+**Original work** · [Acidanthera — AppleALC](https://github.com/acidanthera/AppleALC), [Lilu](https://github.com/acidanthera/Lilu) & [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) · **Mirone** — [ALC887 layout 7 & PlatformsM](https://github.com/acidanthera/AppleALC/blob/ff01db21749271916d44605503499ceaa61d94b2/Resources/ALC887/Info.plist)
+**Method and reference screenshots** · [5T33Z0 — Slimming AppleALC](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · [AppleALC Slim Builder](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC/AppleALC_Slim_Builder)
 
-This guide follows the two edits in the video. The [script](slim.py) applies both in a fresh source tree and compiles a local Intel build. It checks the codec ID and layout together.
+Choose the codec and layout that already work on your system. The [script](slim.py) keeps the resources and pin configuration for that combination and compiles AppleALC for Intel on your Mac.
 
 ## Start with your own codec
 
@@ -21,8 +20,6 @@ python3 slim.py
 Check the suggestions in **Hackintool → Sound**. If detection is incomplete, choose your codec folder and a layout that already works. Each build keeps one combination. ALC887 layout 7 is the measured example.
 
 **To adapt the screenshots to your board**, open Info.plist in your own codec folder under Resources. Find your Id in Layouts and Platforms and keep the XML files named by their Path fields, omitting the compression suffix `.zlib`. In HDAConfigDefault match your full codec ID and LayoutID. The assistant stops on missing or duplicate matches. Coverage depends on the resources in this AppleALC revision. Only the example build has been verified.
-
-[![Hackintosh España · Sliming AppleALC.kext](https://i.ytimg.com/vi/qc4vENYdiqw/hqdefault.jpg)](https://www.youtube.com/watch?v=qc4vENYdiqw)
 
 ## Measured size of AppleALC.kext
 
@@ -48,7 +45,7 @@ First confirm working audio with full AppleALC. Open [Hackintool](https://github
 
 Work in a disposable copy of [these sources](https://github.com/acidanthera/AppleALC/tree/ff01db21749271916d44605503499ceaa61d94b2). The screenshots by 5T33Z0 illustrate the file locations using a different codec. Follow the ALC887 values in the text.
 
-### A · Resources — [04:46](https://www.youtube.com/watch?v=qc4vENYdiqw&t=286s) · [07:02](https://www.youtube.com/watch?v=qc4vENYdiqw&t=422s)
+### A · Resources
 
 **Purpose** — Reduce the executable by limiting the audio resources compiled into it. The layout describes the audio endpoints. The platform supplies routing information for those endpoints.
 
@@ -80,7 +77,7 @@ Resources/
 
 *Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
 
-### B · PinConfigs.kext — [09:47](https://www.youtube.com/watch?v=qc4vENYdiqw&t=587s) · [11:11](https://www.youtube.com/watch?v=qc4vENYdiqw&t=671s)
+### B · PinConfigs.kext
 
 **Purpose** — Reduce the final Info.plist. Pin configurations contain commands that configure codec pins for the selected board layout. Several codecs share the number 7. Filtering by layout alone leaves 17 entries in this revision. Matching both values leaves one.
 
@@ -106,7 +103,7 @@ LayoutID    7
 
 *Reference screenshot by [5T33Z0](https://github.com/5T33Z0/AppleALC-Guides/tree/main/Slimming_AppleALC) · The screenshot shows a different codec.*
 
-For manual compilation place MacKernelSDK and Lilu.kext DEBUG in the AppleALC source root. From there run `xcodebuild -configuration Release -arch x86_64 CODE_SIGNING_ALLOWED=NO`. [▶ 12:56](https://www.youtube.com/watch?v=qc4vENYdiqw&t=776s)
+For manual compilation place MacKernelSDK and Lilu.kext DEBUG in the AppleALC source root. From there run `xcodebuild -configuration Release -arch x86_64 CODE_SIGNING_ALLOWED=NO`.
 
 ## 2 · Automatic build in Terminal
 
@@ -134,5 +131,3 @@ Each run creates a new folder containing AppleALC.kext and BUILD.txt. The bundle
 > **Test status** — Compilation and metadata verified for ALC887 layout 7. Audio and wake remain untested. This build still needs Lilu and a compatible AppleHDA installation. It does not restore AppleHDA on Tahoe. Test on a backup EFI with a working recovery option. Load only one AppleALC after Lilu. Check speakers, headphones, microphone and wake. Restore the full version if needed.
 
 [AppleALC license](https://github.com/acidanthera/AppleALC/blob/ff01db21749271916d44605503499ceaa61d94b2/LICENSE.txt) · [Share your results](https://github.com/kaoskinkae/AppleALC-Slim/issues)
-
-[![kaoskinkae · Hackintosh España](https://raw.githubusercontent.com/kaoskinkae/kaoskinkae/main/assets/signature.svg)](https://www.youtube.com/watch?v=qc4vENYdiqw)
